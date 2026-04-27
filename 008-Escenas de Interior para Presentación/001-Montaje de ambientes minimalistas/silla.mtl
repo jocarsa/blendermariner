@@ -1,0 +1,34 @@
+# Blender 5.1.1 MTL File: '004-silla kensington.blend'
+# www.blender.org
+
+newmtl Cuero_oscuro
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/josevicente/Escritorio/blender mariner/brown_leather_4k.blend/textures/brown_leather_albedo_4k.jpg
+map_Ns /home/josevicente/Escritorio/blender mariner/brown_leather_4k.blend/textures/brown_leather_rough_4k.jpg
+map_Bump -bm 1.000000 /home/josevicente/Escritorio/blender mariner/brown_leather_4k.blend/textures/brown_leather_nor_gl_4k.exr
+
+newmtl Madera_oscura
+Ns 836.555542
+Ka 1.000000 1.000000 1.000000
+Kd 0.052150 0.006682 0.005278
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.300000
+d 1.000000
+illum 2
+
+newmtl Tapizado
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.793376 0.800007 0.542331
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Bump -bm 1.000000 /home/josevicente/Escritorio/blender mariner/rough_linen_4k.blend/textures/rough_linen_nor_gl_4k.exr
