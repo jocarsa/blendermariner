@@ -1,0 +1,227 @@
+Te describo primero lo que tienes y luego te propongo mejoras concretas.
+
+---
+
+## 1. Qué contiene la escena
+
+- **Objetos principales (MESH)**  
+  1. **Cube**  
+     - En el origen (0, 0, 0).  
+     - Sin rotación, escala 1.  
+     - Es el cubo por defecto de Blender.  
+     - Tiene asignado el material llamado **"Material"** (gris neutro, PBR básico).
+
+  2. **Torus**  
+     - A la izquierda del cubo: posición aprox. (-4.77, 0, 0).  
+     - Sin rotación, escala 1.  
+     - Bastante más denso que el cubo (576 caras), típico torus por defecto.  
+     - No aparece ningún material asignado explícitamente (usará el material por defecto gris).
+
+  3. **Icosphere**  
+     - A la derecha del cubo: posición aprox. (5.29, 0, 0).  
+     - Sin rotación, escala 1.  
+     - Icosfera de baja/media resolución.  
+     - Es el **objeto activo**, pero no tiene material listado (probablemente gris por defecto).
+
+- **Luz**
+  - **Light** (POINT)  
+    - Tipo: **Point Light**.  
+    - Posición: (4.08, 1.01, 5.90), elevada y algo hacia la derecha.  
+    - Energía: **1000** (bastante intensa para EEVEE).  
+    - Color: blanco puro (1, 1, 1).
+
+- **Cámara**
+  - **Camera**  
+    - Posición: (7.36, -6.93, 4.96).  
+    - Mira hacia el centro de la escena (típica cámara inicial de Blender).  
+    - Lente: 50 mm (campo de visión estándar).  
+    - Clipping: 0.1 – 100.
+
+- **Mundo**
+  - Color de fondo muy oscuro: (0.0509, 0.0509, 0.0509) → casi negro grisáceo.
+
+- **Materiales**
+  - **Material**  
+    - Base color: gris claro (0.8, 0.8, 0.8).  
+    - Roughness: 0.5, Metallic: 0.0 → material mate genérico.
+  - **Dots Stroke**  
+    - También gris claro, parámetros similares.  
+    - No aparece asignado a ningún objeto en la lista.
+
+---
+
+## 2. Qué parece representar la escena
+
+Es una **escena muy básica de prueba** o de inicio:
+
+- Tres primitivas (cubo, toro, icosfera) alineadas en el eje X.
+- Un solo punto de luz fuerte.
+- Fondo oscuro.
+- Materiales casi idénticos y neutros.
+
+Funciona como **escena de test de iluminación/materiales** o como punto de partida para algo más complejo, pero aún no cuenta una historia ni tiene un foco visual claro.
+
+---
+
+## 3. Puntos fuertes de la escena
+
+- **Simplicidad**:  
+  Ideal para experimentar con iluminación, materiales y composición sin distracciones.
+
+- **Distribución clara**:  
+  Objetos separados en el eje X (izquierda: torus, centro: cubo, derecha: icosfera). Esto facilita comparar cómo la luz afecta a cada forma.
+
+- **Cámara bien colocada**:  
+  La cámara estándar de Blender suele encuadrar bien el origen y, con los objetos a izquierda y derecha, probablemente los veas a todos en el plano.
+
+- **Buen punto de partida para EEVEE**:  
+  Con un solo punto de luz y fondo oscuro, cualquier cambio de luz o material se nota enseguida.
+
+---
+
+## 4. Cómo mejorarla visualmente (propuestas concretas)
+
+Te propongo mejoras por bloques, para que puedas aplicarlas paso a paso.
+
+### 4.1. Composición y colocación de objetos
+
+Ahora mismo los tres objetos están en línea recta, a la misma altura y sin rotación. Eso se ve muy “de prueba”.
+
+**Mejoras:**
+
+1. **Crear jerarquía visual (un protagonista)**  
+   - Elige un objeto principal (por ejemplo, la icosfera).  
+   - Hazlo un poco más grande:  
+     - Escala de la icosfera: `S` → 1.3–1.5.  
+   - Acércalo un poco al centro y a la cámara:  
+     - Mueve la icosfera a algo como (2, 0, 0.5).
+
+2. **Romper la simetría**  
+   - Sube o baja ligeramente algunos objetos:  
+     - Torus: z = -0.3  
+     - Cube: z = 0  
+     - Icosphere: z = 0.4  
+   - Rota un poco cada uno para que no se vean tan “de fábrica”:  
+     - Cubo: rotación Z ≈ 25°, Y ≈ 10°.  
+     - Torus: rotación X ≈ 45°.  
+     - Icosphere: una ligera rotación aleatoria (no se nota mucho, pero ayuda).
+
+3. **Usar la regla de los tercios**  
+   - En vista de cámara, mueve ligeramente la cámara o los objetos para que el protagonista (ej. la icosfera) quede cerca de uno de los puntos de intersección de la cuadrícula de tercios (View → Toggle Grid → Composition Guides → Thirds).
+
+---
+
+### 4.2. Iluminación
+
+Tienes solo una Point Light blanca muy fuerte. Eso da sombras duras y una iluminación algo plana.
+
+**Mejoras:**
+
+1. **Sistema básico de 3 puntos**  
+   - Mantén tu luz actual como **Key Light**, pero baja la energía:  
+     - Key (Light actual): energía 300–500, color ligeramente cálido (por ejemplo, (1.0, 0.95, 0.9)).  
+   - Añade una **Fill Light** suave al lado opuesto de la cámara:  
+     - Tipo: Area Light.  
+     - Posición: lado contrario a la key, más baja.  
+     - Energía: 50–150.  
+     - Color algo más frío (0.8, 0.9, 1.0).  
+   - Añade una **Back Light / Rim Light** detrás de los objetos:  
+     - Tipo: Area o Point.  
+     - Posición: detrás y un poco arriba, apuntando hacia la cámara.  
+     - Energía: 100–200.  
+     - Color ligeramente azulado o magenta muy suave para contornear las siluetas.
+
+2. **Suavizar sombras en EEVEE**  
+   - En la luz principal, aumenta el **radius** (si es Point Light) para que las sombras no sean tan duras.  
+   - En las propiedades de Render (EEVEE), activa:  
+     - **Soft Shadows**.  
+     - Aumenta la resolución de sombras si ves artefactos.
+
+3. **Aprovechar el World**  
+   - En lugar de un fondo casi negro puro, sube un poco el color del World a un gris más claro o usa un **Environment Texture** HDRI suave.  
+   - Esto te dará reflejos y luz ambiental más natural.
+
+---
+
+### 4.3. Materiales
+
+Ahora mismo todo es gris mate. Eso hace que las formas se distingan solo por la silueta.
+
+**Mejoras:**
+
+1. **Diferenciar materiales por objeto**
+
+   - **Cubo**: algo más industrial  
+     - Base Color: gris oscuro o un color desaturado (ej. (0.2, 0.2, 0.22)).  
+     - Metallic: 0.2–0.4.  
+     - Roughness: 0.3–0.4 (ligeramente brillante).
+
+   - **Torus**: material metálico  
+     - Base Color: algo más claro (0.6, 0.6, 0.65).  
+     - Metallic: 1.0.  
+     - Roughness: 0.1–0.25.  
+     - Así reflejará bien la luz y el entorno.
+
+   - **Icosphere** (protagonista): material más interesante  
+     - Base Color: un color acentuado (azul, rojo, verde, según el estilo que quieras).  
+     - Metallic: 0.0–0.2 (puede ser plástico o cerámico).  
+     - Roughness: 0.2–0.5 según si lo quieres más brillante o más mate.  
+     - Opcional: añade un **Noise Texture** muy suave para romper la perfección.
+
+2. **Usar el material “Dots Stroke”**  
+   - Asigna “Dots Stroke” a uno de los objetos (por ejemplo el torus) y modifícalo para que tenga un patrón o un efecto visual distinto (si está pensado para Grease Pencil o estilo ilustración, puede dar un toque artístico).
+
+---
+
+### 4.4. Fondo y entorno
+
+Con el World casi negro, todo depende de la luz puntual. Esto puede estar bien si buscas un look dramático, pero ahora mismo se ve más “vacío” que dramático.
+
+**Mejoras:**
+
+1. **Añadir un plano de suelo**  
+   - Añade un Plane en (0, 0, 0), escálalo grande (20–30).  
+   - Baja los objetos un poco para que se apoyen en el plano.  
+   - Asigna un material ligeramente diferente al fondo (un gris más oscuro, o un color suave).  
+   - Esto te dará sombras proyectadas y sensación de espacio.
+
+2. **Fondo degradado o HDRI**  
+   - Si no quieres un HDRI, puedes usar un **World** con un color ligeramente más claro que el suelo, o un gradiente (con nodos).  
+   - Así los objetos se recortan mejor y no se pierden en el negro.
+
+---
+
+### 4.5. Cámara y profundidad
+
+La cámara está bien, pero puedes sacarle más partido.
+
+**Mejoras:**
+
+1. **Pequeña variación de ángulo**  
+   - Rota la cámara un poco en Z o X para que el encuadre no sea tan “de catálogo”.  
+   - Un ligero ángulo picado o contrapicado puede dar más dinamismo.
+
+2. **Profundidad de campo (DOF)**  
+   - En la cámara, activa **Depth of Field**.  
+   - Enfoca al objeto protagonista (por ejemplo, la icosfera).  
+   - Ajusta el F-Stop para que el fondo y los objetos secundarios estén un poco desenfocados.  
+   - Esto dirige la mirada del espectador.
+
+---
+
+## 5. Resumen práctico de mejoras
+
+Si quieres una lista rápida de acciones en Blender:
+
+1. **Mover/rotar objetos**  
+   - Escala la icosfera (1.3–1.5), muévela un poco hacia el centro y arriba.  
+   - Rota ligeramente cubo, torus e icosfera.  
+   - Colócalos a distintas alturas.
+
+2. **Añadir suelo**  
+   - Plane grande, material gris oscuro o neutro.
+
+3. **Mejorar iluminación**  
+   - Bajar energía de la Point Light a 300–500.  
+   - Añadir una Area Light suave como relleno.  
+   -
