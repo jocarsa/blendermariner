@@ -21,7 +21,7 @@ estructuras de control
 		if (si algo es cierto)
 		else (en el caso de que no sea cierto)
 		else if (si acaso otra condicion es cierta)
-	bucle (repite X veces algo hasta que yo te lo diga
+	bucle (repite X veces algo hasta que yo te lo diga)
 		for = repito algo un numero de veces
 		while = repito algo pero no se cuando voy a parar
 
